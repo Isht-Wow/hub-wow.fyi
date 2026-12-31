@@ -1,0 +1,37 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+
+h2,
+p {
+    margin: 10px;
+}
+
+.horizontal_navbar {
+    list-style-type: none;
+    margin: auto;
+    overflow: hidden;
+    background-color: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    width: 90%;
+}
+
+.horizontal_navbar li {
+    float: left
+}
+
+.horizontal_navbar a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+.horizontal_navbar a:hover {
+    background-color: #111111;
+}
