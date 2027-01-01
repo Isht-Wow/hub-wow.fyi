@@ -88,3 +88,40 @@ p {
 .vertical_navbar a:hover {
     background-color: #5787f5;
 }
+
+/* Hidden checkbox & toggle button (desktop) */
+.sidebar-toggle,
+.sidebar-toggle-label {
+    display: none;
+}
+
+/* Mobile collapsible sidebar */
+@media (max-width: 700px) {
+    .sidebar-toggle-label {
+        display: block;
+        background-color: #6a3d41;
+        color: white;
+        padding: 12px 16px;
+        margin: 8px 0 0 0;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    .sidebar-toggle-label:hover {
+        background-color: #5787f5;
+    }
+
+    .vertical_navbar {
+        display: none;
+        float: none;
+        position: static;
+        width: 100%;
+        height: auto;
+        max-height: 45vh;
+        margin: 4px 0 12px 0;
+    }
+
+    .sidebar-toggle:checked ~ .vertical_navbar {
+        display: block;
+    }
+}

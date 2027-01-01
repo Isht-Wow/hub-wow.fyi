@@ -137,18 +137,14 @@ def render_tree_html(items, indent=16):
 
 
 def build_vertical_navbar(root_page, tree_items):
-    """Wraps the topic root page with its folder tree nested inside a child <ul>."""
+    """Wraps the folder tree with a mobile toggle without repeating the root page."""
     lines = [
+        '    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">',
+        f'    <label for="sidebar-toggle" class="sidebar-toggle-label">{root_page["title"]}</label>',
         '    <ul class="vertical_navbar">',
-        f'        <li><a href="{root_page["href"]}">{root_page["title"]}</a>',
-        '            <ul>',
     ]
-    lines.extend(render_tree_html(tree_items, indent=16))
-    lines.extend([
-        '            </ul>',
-        '        </li>',
-        '    </ul>',
-    ])
+    lines.extend(render_tree_html(tree_items, indent=8))
+    lines.append('    </ul>')
     return "\n".join(lines)
 
 
@@ -179,12 +175,19 @@ def get_vertical_navbar_map(pages):
 
 
 def strip_vertical_navbar(html, filepath=""):
-    """Removes any existing .vertical_navbar or .sidenav <ul>, tracking nested <ul> depth."""
+    """Removes any existing mobile toggle and .vertical_navbar or .sidenav <ul>."""
+    toggle_pattern = re.compile(
+        r'\s*<input\b[^>]*\bclass=["\'][^"\']*\bsidebar-toggle\b[^"\']*["\'][^>]*>'
+        r'|\s*<label\b[^>]*\bclass=["\'][^"\']*\bsidebar-toggle-label\b[^"\']*["\'][^>]*>.*?</label>',
+        re.IGNORECASE | re.DOTALL,
+    )
+    html = toggle_pattern.sub("", html)
+
     open_pattern = re.compile(
         r'\s*<ul\b[^>]*\bclass=["\'][^"\']*\b(?:vertical_navbar|sidenav)\b[^"\']*["\'][^>]*>',
         re.IGNORECASE,
     )
-    tag_pattern = re.compile(r'<ul\b[^>]*>|</ul>', re.IGNORECASE)
+    tag_pattern = re.compile(r'<ul\b[^>]*>|</ul\s*>', re.IGNORECASE)
 
     while True:
         match = open_pattern.search(html)
