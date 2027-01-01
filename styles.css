@@ -1,6 +1,30 @@
+:root {
+    --bg: #eeeeee;
+    --text: #222222;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #222222;
+        --text: #eeeeee;
+    }
+}
+
 body {
     margin: 0;
     padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    transition: background-color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #64c466;
 }
 
 h2,
@@ -8,20 +32,19 @@ p {
     margin: 10px;
 }
 
+/* Top horizontal navbar */
 .horizontal_navbar {
     list-style-type: none;
     margin: auto;
+    padding: 0;
     overflow: hidden;
-    background-color: #333333;
+    flex-wrap: wrap;
+    background-color: #6a3d41;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 12px;
     width: 90%;
-}
-
-.horizontal_navbar li {
-    float: left
 }
 
 .horizontal_navbar a {
@@ -33,5 +56,35 @@ p {
 }
 
 .horizontal_navbar a:hover {
-    background-color: #111111;
+    background-color: #5787f5;
+}
+
+.vertical_navbar {
+    list-style-type: none;
+    margin: 0 20px 0 0;
+    padding: 0;
+    width: 10%;
+    background-color: #6a3d41;
+    position: sticky;
+    top: 0;
+    float: left;
+    height: 85vh;
+    overflow: auto;
+    border-radius: 12px;
+}
+
+.vertical_navbar ul {
+    list-style-type: none;
+    padding-left: 16px;
+}
+
+.vertical_navbar a {
+    display: block;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+}
+
+.vertical_navbar a:hover {
+    background-color: #5787f5;
 }
